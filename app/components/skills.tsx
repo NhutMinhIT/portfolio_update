@@ -1,38 +1,39 @@
 import type { Content } from "../data/content";
-import { SectionHeading } from "./section-heading";
+import { skills, toolIcons } from "../data/shared";
+import { ToolChips } from "./tool-chips";
 
+/** The dark band: four groups of tools, then their marks running past. */
 export function Skills({ content }: { content: Content }) {
-  const copy = content.sections.skills;
-
+  const marks = Array.from(new Set(Object.values(toolIcons).map((icon) => icon.file)));
   return (
-    <section id="skills" className="border-b border-[var(--color-border)] py-20">
-      <div className="mx-auto max-w-5xl px-5">
-        <SectionHeading
-          label={copy.label}
-          title={copy.title}
-          description={copy.description}
-        />
-
-        <div className="grid gap-4 sm:grid-cols-2">
-          {content.skills.map((group) => (
-            <div
-              key={group.category}
-              className="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] p-5"
-            >
-              <h3 className="mb-4 font-mono text-sm text-[var(--color-accent)]">
-                {group.category}
-              </h3>
-              <ul className="flex flex-wrap gap-2">
-                {group.items.map((item) => (
-                  <li
-                    key={item}
-                    className="rounded-md border border-[var(--color-border)] bg-[var(--color-surface-2)] px-2.5 py-1 text-sm text-[var(--color-fg)]"
-                  >
-                    {item}
-                  </li>
-                ))}
-              </ul>
+    <section className="section section--teal" id="skills" aria-labelledby="skills-h">
+      <div className="container">
+        <header className="section-head">
+          <p className="eyebrow">{content.skills.eyebrow}</p>
+          <h2 id="skills-h" data-split>
+            {content.skills.title}
+          </h2>
+          <p className="lead" data-reveal>
+            {content.skills.intro}
+          </p>
+        </header>
+        <div className="skills-grid">
+          {skills.map((group, index) => (
+            <div className="skill-card" key={group.category} data-reveal="card">
+              <span className="skill-card__num">{String(index + 1).padStart(2, "0")}</span>
+              <h3>{group.category}</h3>
+              <ToolChips tools={group.items} label={group.category} />
             </div>
+          ))}
+        </div>
+      </div>
+      <div className="marquee" aria-hidden="true">
+        <div className="marquee__track">
+          {[...marks, ...marks].map((file, index) => (
+            <span className="marquee__tile" key={`${file}-${index}`}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={`/icons/${file}.svg`} alt="" width={36} height={36} loading="lazy" />
+            </span>
           ))}
         </div>
       </div>

@@ -4,10 +4,10 @@ import {
   certifications,
   contentUpdatedAt,
   profile,
+  publication,
   skills,
 } from "../data/shared";
 import { fontClassName } from "../lib/fonts";
-import { themeColor } from "../lib/theme";
 
 /**
  * Google's "Profile page" structured data: a ProfilePage whose mainEntity is
@@ -32,10 +32,10 @@ function JsonLd({ content }: { content: Content }) {
       addressCountry: profile.countryCode,
     },
     knowsAbout: skills.flatMap((group) => group.items),
-    alumniOf: content.educations.map((edu) => ({
-      "@type": "CollegeOrUniversity",
-      name: edu.school,
-    })),
+    alumniOf: [
+      { "@type": "CollegeOrUniversity", name: "FPT School of Business & Technology (FSB)" },
+      { "@type": "CollegeOrUniversity", name: "FPT University" },
+    ],
     hasCredential: certifications.map((cert) => ({
       "@type": "EducationalOccupationalCredential",
       name: cert.name,
@@ -43,6 +43,19 @@ function JsonLd({ content }: { content: Content }) {
       recognizedBy: { "@type": "Organization", name: cert.issuer },
     })),
     worksFor: { "@type": "Organization", name: profile.employer },
+  };
+
+  const paper = {
+    "@type": "ScholarlyArticle",
+    name: publication.title,
+    author: [{ "@id": `${profile.url}/#person` }, { "@type": "Person", name: "V.-T.-D. Huynh" }],
+    datePublished: "2026",
+    ...(publication.url ? { url: publication.url } : {}),
+    isPartOf: {
+      "@type": "Event",
+      name: "FPT International Conference on Intelligent Systems & Advanced Technologies (FISAT 2026)",
+      location: { "@type": "Place", name: "Ho Chi Minh City, Vietnam" },
+    },
   };
 
   const jsonLd = {
@@ -53,6 +66,7 @@ function JsonLd({ content }: { content: Content }) {
     inLanguage: content.htmlLang,
     dateModified: contentUpdatedAt,
     mainEntity: person,
+    hasPart: paper,
   };
 
   return (
@@ -74,19 +88,19 @@ export function RootShell({
   return (
     <html
       lang={content.htmlLang}
+      className={fontClassName}
       suppressHydrationWarning
-      className={`${fontClassName} h-full antialiased`}
     >
-      <body
-        suppressHydrationWarning
-        className="min-h-full flex flex-col font-sans"
-      >
+      <head>
+        {/* Hide the hero's parts until motion.tsx starts their intro (never longer than 2.5 s). */}
         <script
-          // Set theme before hydration to avoid a flash of incorrect theme
           dangerouslySetInnerHTML={{
-            __html: `(function(){var t='dark';try{if(localStorage.getItem('theme')==='light')t='light';}catch(e){}document.documentElement.dataset.theme=t;var m=document.querySelector('meta[name="theme-color"]');if(m)m.content=t==='light'?'${themeColor.light}':'${themeColor.dark}';})();`,
+            __html:
+              "if(!matchMedia('(prefers-reduced-motion: reduce)').matches){var d=document.documentElement;d.classList.add('motion-pending');setTimeout(function(){d.classList.remove('motion-pending')},2500)}",
           }}
         />
+      </head>
+      <body>
         {children}
         <JsonLd content={content} />
       </body>

@@ -3,7 +3,7 @@ import { join } from "node:path";
 import { ImageResponse } from "next/og";
 import type { Content } from "../data/content";
 import { profile } from "../data/shared";
-import { brand, withAlpha } from "./theme";
+import { brand } from "./theme";
 
 export const ogSize = { width: 1200, height: 630 };
 export const ogContentType = "image/png";
@@ -27,8 +27,7 @@ export function renderOgImage(content: Content) {
           gap: "64px",
           padding: "80px",
           background: brand.bg,
-          backgroundImage: `radial-gradient(circle at 20% 0%, ${withAlpha(brand.accent, 0.18)}, transparent 45%), radial-gradient(circle at 90% 100%, ${withAlpha(brand.accent2, 0.14)}, transparent 40%)`,
-          color: brand.fg,
+          color: brand.ink,
           fontFamily: "sans-serif",
         }}
       >
@@ -45,17 +44,16 @@ export function renderOgImage(content: Content) {
               display: "flex",
               fontSize: 26,
               color: brand.accent,
-              fontFamily: "monospace",
               marginBottom: 24,
             }}
           >
-            ~/{profile.nameEn.toLowerCase().replace(/\s+/g, "-")}
+            {profile.url.replace("https://", "")}
           </div>
           <div
             style={{
               display: "flex",
               fontSize: 76,
-              fontWeight: 700,
+              fontWeight: 600,
               lineHeight: 1.05,
               letterSpacing: "-0.03em",
             }}
@@ -67,7 +65,7 @@ export function renderOgImage(content: Content) {
               display: "flex",
               marginTop: 28,
               fontSize: 34,
-              color: brand.accent2,
+              color: brand.ink,
             }}
           >
             {content.headline}
@@ -80,7 +78,7 @@ export function renderOgImage(content: Content) {
               color: brand.muted,
             }}
           >
-            {content.location} · {profile.url.replace("https://", "")}
+            {content.hero.statusDetail}
           </div>
         </div>
 
@@ -95,7 +93,7 @@ export function renderOgImage(content: Content) {
             height: 360,
             borderRadius: 32,
             objectFit: "cover",
-            border: `4px solid ${withAlpha(brand.accent, 0.5)}`,
+            border: `4px solid ${brand.surface}`,
           }}
         />
       </div>

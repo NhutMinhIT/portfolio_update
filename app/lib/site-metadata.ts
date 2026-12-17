@@ -25,7 +25,10 @@ const keywordsByLang = {
     "AI Application",
     "Web Developer Vietnam",
     "Software Engineer Ho Chi Minh City",
-    "Digital Transformation",
+    "Digital Transformation Solutions",
+    "License Plate Recognition",
+    "Super-Resolution",
+    "FISAT 2026",
     "Portfolio",
   ],
   vi: [
@@ -36,7 +39,9 @@ const keywordsByLang = {
     "Lập trình viên React",
     "Ứng dụng AI",
     "Kỹ sư phần mềm TP.HCM",
-    "Chuyển đổi số",
+    "Giải pháp chuyển đổi số",
+    "Nhận dạng biển số xe",
+    "FISAT 2026",
     "Phân tích hệ thống",
     "Portfolio lập trình viên",
   ],
@@ -50,7 +55,7 @@ const languageAlternates = {
 };
 
 export function buildMetadata(content: Content): Metadata {
-  const title = `${profile.name} (${profile.nameEn}) — ${content.role}`;
+  const title = `${profile.name} (${profile.nameEn}), ${content.role}`;
   const description = content.metaDescription;
 
   return {
@@ -76,7 +81,7 @@ export function buildMetadata(content: Content): Metadata {
       locale: content.lang === "vi" ? "vi_VN" : "en_US",
       alternateLocale: content.lang === "vi" ? ["en_US"] : ["vi_VN"],
       url: absoluteUrl(content.path),
-      siteName: `${profile.nameEn} — Portfolio`,
+      siteName: `${profile.nameEn}, Portfolio`,
       title,
       description,
       firstName: profile.firstName,
@@ -88,6 +93,11 @@ export function buildMetadata(content: Content): Metadata {
       card: "summary_large_image",
       title,
       description,
+    },
+    // The kit's checkers read the page's kind from these two metas (tasteskill, SKILL.md section 1).
+    other: {
+      "site-kind": "other",
+      "page-type": "service",
     },
     robots: {
       index: true,
@@ -105,8 +115,7 @@ export function buildMetadata(content: Content): Metadata {
 
 export const siteViewport: Viewport = {
   themeColor: brand.bg,
-  // The site ships both themes; the theme toggle picks between them.
-  colorScheme: "dark light",
+  colorScheme: "light",
   width: "device-width",
   initialScale: 1,
 };

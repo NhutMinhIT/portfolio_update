@@ -1,48 +1,48 @@
 import type { Content } from "../data/content";
-import { SectionHeading } from "./section-heading";
+
+const statTone = ["stat stat--teal", "stat stat--yellow", "stat", "stat"];
 
 export function About({ content }: { content: Content }) {
-  const copy = content.sections.about;
-
+  const { about } = content;
+  const locale = content.lang === "vi" ? "vi-VN" : "en-US";
   return (
-    <section id="about" className="border-b border-[var(--color-border)] py-20">
-      <div className="mx-auto max-w-5xl px-5">
-        <SectionHeading
-          label={copy.label}
-          title={copy.title}
-          description={copy.description}
-          highlightDescription
-        />
-
-        <div className="max-w-3xl space-y-5">
-          {content.summary.map((paragraph, index) => (
-            <p
-              key={index}
-              className="text-base leading-relaxed text-[var(--color-muted)] sm:text-lg"
-            >
+    <section className="section section--blush" id="about" aria-labelledby="about-h">
+      <div className="container about">
+        <div className="about__copy">
+          <p className="eyebrow">{about.eyebrow}</p>
+          <h2 id="about-h" data-split>
+            {about.title}
+          </h2>
+          {about.paragraphs.map((paragraph, index) => (
+            <p key={index} className={index === 0 ? "lead" : undefined} data-reveal>
               {paragraph}
             </p>
           ))}
         </div>
-
-        <ul className="mt-12 grid gap-6 sm:grid-cols-3">
-          {content.focusAreas.map((area) => (
-            <li
-              key={area.label}
-              className="border-l-2 border-[var(--color-border)] pl-4 transition-colors hover:border-[var(--color-accent)]"
-            >
-              <p className="font-mono text-xs uppercase tracking-wider text-[var(--color-accent)]">
-                {area.label}
-              </p>
-              <p className="mt-2 text-base font-semibold text-[var(--color-fg)]">
-                {area.title}
-              </p>
-              <p className="mt-1 text-sm leading-relaxed text-[var(--color-muted)]">
-                {area.detail}
-              </p>
-            </li>
-          ))}
-        </ul>
+        <div>
+          <div className="stats">
+            {about.stats.map((stat, index) => (
+              <div key={stat.label} className={statTone[index]} data-reveal="card">
+                <p className="stat__value">
+                  <span data-count={stat.value} data-locale={locale}>
+                    {stat.value.toLocaleString(locale)}
+                  </span>
+                  {stat.suffix}
+                </p>
+                <p className="stat__label">{stat.label}</p>
+              </div>
+            ))}
+          </div>
+          <ul className="facts">
+            {about.facts.map((fact) => (
+              <li key={fact.name} data-reveal="row">
+                <span className="facts__name">{fact.name}</span>
+                {fact.detail ? <span className="facts__detail">{fact.detail}</span> : null}
+                {fact.value ? <span className="facts__value">{fact.value}</span> : null}
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
     </section>
   );

@@ -1,175 +1,141 @@
 import Image from "next/image";
 import type { Content } from "../data/content";
+import { logos } from "../data/logos";
+import { photos } from "../data/photos";
 import { profile } from "../data/shared";
-import {
-  ArrowRightIcon,
-  DownloadIcon,
-  GitHubIcon,
-  LinkedInIcon,
-  MailIcon,
-  MapPinIcon,
-} from "./icons";
+import { ArrowRight, Cap, Download, FileText, Phone, Users } from "./icons";
+
+/* Two organic shapes behind the cut-out portrait (viewBox 0 0 400 400). */
+const blobTeal =
+  "M86.9 92.4C142.6 34.8 251.7 22.9 313.5 69.9c61.8 47 76.2 152.8 41.3 223.1-34.9 70.3-129 105-206.2 88.5C71.4 365 11.1 297.4 8.4 228.6 5.7 159.8 31.2 150 86.9 92.4Z";
+const blobYellow =
+  "M139 21c63-12 158 3 196 63s19 163-28 222-128 74-188 55S10 290 14 219 76 33 139 21Z";
 
 export function Hero({ content }: { content: Content }) {
-  const { ui } = content;
-
+  const { hero } = content;
+  const [first, second] = hero.lines;
   return (
-    <section
-      id="top"
-      className="relative overflow-hidden border-b border-[var(--color-border)]"
-    >
-      <div className="pointer-events-none absolute inset-0 bg-cubes" aria-hidden />
-      <div
-        className="pointer-events-none absolute left-1/2 top-0 h-72 w-[40rem] -translate-x-1/2 rounded-full opacity-25 blur-3xl"
-        style={{
-          background:
-            "radial-gradient(circle, var(--color-accent), transparent 70%)",
-        }}
-        aria-hidden
-      />
-
-      <div className="relative mx-auto max-w-5xl px-5 pb-20 pt-28 sm:pt-32">
-        <div className="grid items-center gap-12 lg:grid-cols-[1.15fr_0.85fr]">
-          <div>
-            <p className="reveal mb-5 inline-flex items-center gap-2 rounded-full border border-[var(--color-border)] bg-[var(--color-surface)] px-3 py-1 font-mono text-xs text-[var(--color-muted)]">
-              <span className="inline-block h-2 w-2 rounded-full bg-[var(--color-accent)]" />
-              {ui.badge}
-            </p>
-
-            {/* The greeting is decorative; the H1 is the page's subject (the name). */}
-            <p className="reveal max-w-3xl text-balance text-4xl font-bold leading-tight tracking-tight text-[var(--color-fg)] sm:text-6xl">
-              {ui.greeting}
-            </p>
-            <h1 className="reveal mt-2 max-w-3xl text-balance text-3xl font-bold leading-tight tracking-tight text-[var(--color-fg)] sm:text-5xl">
-              {ui.intro}{" "}
-              <span className="bg-gradient-to-r from-[var(--color-accent)] to-[var(--color-accent-2)] bg-clip-text text-transparent">
-                {profile.name}
+    <section className="hero" aria-labelledby="hero-h">
+      <div className="container hero__grid">
+        <div className="hero__copy">
+          <ul className="roles" aria-label={content.role}>
+            {content.headline.split("|").map((role) => (
+              <li key={role} className="role" data-intro="role">
+                {role.trim()}
+              </li>
+            ))}
+          </ul>
+          <h1 id="hero-h" className="hero__title">
+            <span className="hero__line">
+              <span className="hero__line-inner" data-intro="line">
+                {hero.greeting}{" "}
               </span>
-            </h1>
-
-            <p
-              className="reveal [animation-delay:50ms] mt-4 flex flex-wrap items-center font-mono text-base text-[var(--color-accent-2)] sm:text-lg"
-            >
-              {content.headline.split(" | ").map((keyword, index, all) => (
-                <span key={keyword} className="whitespace-nowrap">
-                  {keyword}
-                  {index < all.length - 1 ? (
-                    <span aria-hidden className="mx-3 text-[var(--color-muted)]">
-                      |
-                    </span>
-                  ) : null}
-                </span>
-              ))}
-            </p>
-
-            <p
-              className="reveal [animation-delay:100ms] mt-6 max-w-xl text-base leading-relaxed text-[var(--color-muted)] sm:text-lg"
-            >
-              {content.tagline}
-            </p>
-
-            <div
-              className="reveal [animation-delay:120ms] mt-6 flex items-center gap-2 text-sm text-[var(--color-muted)]"
-            >
-              <MapPinIcon width={16} height={16} />
-              {content.location}
-            </div>
-
-            <div
-              className="reveal [animation-delay:150ms] mt-8 flex flex-wrap items-center gap-3"
-            >
-              <a
-                href="#contact"
-                className="group inline-flex items-center gap-2 rounded-lg bg-[var(--color-accent)] px-5 py-3 text-sm font-semibold text-[var(--color-bg)] transition-transform hover:-translate-y-0.5"
-              >
-                {ui.getInTouch}
-                <ArrowRightIcon
-                  width={16}
-                  height={16}
-                  className="transition-transform group-hover:translate-x-0.5"
-                />
-              </a>
-              <a
-                href={profile.cv}
-                download
-                className="inline-flex items-center gap-2 rounded-lg border border-[var(--color-border)] bg-[var(--color-surface)] px-5 py-3 text-sm font-semibold text-[var(--color-fg)] transition-colors hover:border-[var(--color-accent)] hover:text-[var(--color-accent)]"
-              >
-                <DownloadIcon width={16} height={16} />
-                {ui.downloadCv}
-              </a>
-
-              <div className="ml-auto flex items-center gap-2">
-                <a
-                  href={profile.socials.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={ui.githubLabel}
-                  className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-[var(--color-border)] bg-[var(--color-surface)] text-[var(--color-muted)] transition-colors hover:border-[var(--color-accent)] hover:text-[var(--color-fg)]"
-                >
-                  <GitHubIcon width={20} height={20} />
-                </a>
-                <a
-                  href={profile.socials.linkedin}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={ui.linkedinLabel}
-                  className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-[var(--color-border)] bg-[var(--color-surface)] text-[var(--color-muted)] transition-colors hover:border-[var(--color-accent)] hover:text-[var(--color-fg)]"
-                >
-                  <LinkedInIcon width={20} height={20} />
-                </a>
-                <a
-                  href={`mailto:${profile.email}`}
-                  aria-label={ui.emailLabel}
-                  className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-[var(--color-border)] bg-[var(--color-surface)] text-[var(--color-muted)] transition-colors hover:border-[var(--color-accent)] hover:text-[var(--color-fg)]"
-                >
-                  <MailIcon width={20} height={20} />
-                </a>
-              </div>
-            </div>
+            </span>
+            <span className="hero__line">
+              <span className="hero__line-inner" data-intro="line">
+                {first}
+                <span className="hero__anchor" aria-hidden="true">
+                  <span className="hero__orb" data-intro="orb" />
+                </span>{" "}
+              </span>
+            </span>
+            <span className="hero__line">
+              <span className="hero__line-inner" data-intro="line">
+                {second}
+              </span>
+            </span>
+          </h1>
+          <p className="hero__lead" data-intro="fade">
+            {hero.lead}
+          </p>
+          <div className="hero__actions" data-intro="fade">
+            <a className="btn btn--primary" href={`mailto:${profile.email}`} data-magnetic>
+              {content.primaryAction}
+              <ArrowRight />
+            </a>
+            <a className="round-link" href={profile.cv} download>
+              <span className="round-link__icon" data-magnetic>
+                <Download />
+              </span>
+              <span className="round-link__text">{content.downloadCv}</span>
+            </a>
           </div>
-
-          <div
-            className="reveal [animation-delay:100ms] relative mx-auto w-full max-w-xs sm:max-w-sm lg:max-w-none"
-          >
-            <div
-              className="pointer-events-none absolute -inset-4 rounded-[2rem] opacity-30 blur-2xl"
-              style={{
-                background:
-                  "linear-gradient(135deg, var(--color-accent), var(--color-accent-2))",
-              }}
-              aria-hidden
-            />
-            <div className="relative overflow-hidden rounded-3xl border border-[var(--color-border)] bg-[var(--color-surface)] shadow-2xl">
-              <Image
-                src={profile.portrait}
-                alt={`${profile.name} — ${content.role}`}
-                width={1024}
-                height={1024}
-                priority
-                sizes="(max-width: 640px) 20rem, (max-width: 1024px) 24rem, 26rem"
-                className="aspect-square h-auto w-full object-cover"
-              />
-            </div>
+          <div className="hero__social" data-intro="fade">
+            <span className="hero__social-label">{hero.findMe}</span>
+            <a className="social-dot" href={profile.socials.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/icons/linkedin.svg" alt="" width={22} height={22} />
+            </a>
+            <a className="social-dot" href={profile.socials.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/icons/github.svg" alt="" width={22} height={22} />
+            </a>
+            <a className="social-dot" href={`tel:${profile.phone}`} aria-label={profile.phoneDisplay}>
+              <Phone size={21} />
+            </a>
           </div>
         </div>
 
-        <dl
-          className="reveal [animation-delay:200ms] mt-16 grid grid-cols-2 gap-4 sm:grid-cols-4"
-        >
-          {ui.stats.map((stat) => (
-            <div
-              key={stat.label}
-              className="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] p-5"
-            >
-              <dt className="text-2xl font-bold text-[var(--color-fg)] sm:text-3xl">
-                {stat.value}
-              </dt>
-              <dd className="mt-1 text-xs text-[var(--color-muted)] sm:text-sm">
-                {stat.label}
-              </dd>
+        <div className="hero__visual">
+          <svg className="hero__blob hero__blob--teal" viewBox="0 0 400 400" aria-hidden="true" data-intro="blob">
+            <path d={blobTeal} fill="currentColor" />
+          </svg>
+          <svg className="hero__blob hero__blob--yellow" viewBox="0 0 400 400" aria-hidden="true" data-intro="blob">
+            <path d={blobYellow} fill="currentColor" />
+          </svg>
+          <span className="hero__ring" aria-hidden="true" data-intro="pop" />
+          <span className="hero__dot hero__dot--coral" aria-hidden="true" data-intro="pop" />
+          <span className="hero__dot hero__dot--teal" aria-hidden="true" data-intro="pop" />
+          <Image
+            className="hero__portrait"
+            src={photos.portraitCutout}
+            alt={hero.portraitAlt}
+            preload
+            sizes="(min-width: 981px) 440px, 70vw"
+            data-intro="portrait"
+          />
+          {hero.badges.map((badge) => (
+            <div key={badge.value} className={`badge badge--${badge.icon}`} data-intro="badge">
+              <span className={`badge__icon badge__icon--${badge.icon}`}>
+                {badge.icon === "users" ? <Users /> : badge.icon === "paper" ? <FileText /> : <Cap />}
+              </span>
+              <span>
+                <span className="badge__value">{badge.value}</span>
+                <span className="badge__label">{badge.label}</span>
+              </span>
             </div>
           ))}
-        </dl>
+        </div>
+      </div>
+
+      <div className="container hero__orgs" data-intro="fade">
+        <p className="hero__orgs-label">{hero.orgsLabel}</p>
+        <div className="orgs">
+          <ul className="orgs__track">
+            {[0, 1].map((copy) =>
+              hero.orgs.map((org) => {
+                const logo = logos[org.logo];
+                // One visual weight for every mark: a wide wordmark gets less height than a square one.
+                const ratio = logo.width / logo.height;
+                const height = Math.min(58, Math.round(Math.sqrt(6800 / ratio)));
+                const width = Math.round(height * ratio);
+                return (
+                  <li key={`${org.logo}-${copy}`} className="orgs__item" aria-hidden={copy === 1 ? true : undefined}>
+                    <Image
+                      className="orgs__logo"
+                      src={logo}
+                      alt={copy === 1 ? "" : org.name}
+                      title={org.name}
+                      width={width}
+                      height={height}
+                      style={{ "--lw": `${width}px` } as React.CSSProperties}
+                    />
+                  </li>
+                );
+              }),
+            )}
+          </ul>
+        </div>
       </div>
     </section>
   );

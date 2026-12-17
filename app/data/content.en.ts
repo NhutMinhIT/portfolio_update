@@ -1,275 +1,240 @@
 import type { Content } from "./content";
-import { skills } from "./shared";
+import { photos } from "./photos";
+import { goldenKeyArticle } from "./shared";
+
+const fisat = "FISAT 2026";
 
 export const contentEn: Content = {
   lang: "en",
   htmlLang: "en",
   path: "/",
   role: "Software Engineer",
-  // Founder version — temporarily disabled, restore if the founder role goes public again.
-  // headline: "Software Engineer | AI Application | Founder",
-  headline: "Software Engineer | AI | Digital Transformation",
-  tagline:
-    "Software Engineer at THACO Group and Master’s student in AI Applications, specializing in software development, system analysis, and building practical, scalable enterprise solutions that remain stable as businesses grow.",
-  summary: [
-    "Born and raised in Vietnam, I earned a Bachelor’s degree in Software Engineering from FPT University Ho Chi Minh City in 2024. In 2025, I began pursuing a Master’s degree in Artificial Intelligence Applications at the School of Management and Technology (FSB), FPT University. Since 2026, I have been actively involved in scientific research, focusing on Computer Vision and Natural Language Processing (NLP), with an interest in bridging academic research and real-world applications.",
-    "I currently work as a Software Engineer at THACO Group, where I am responsible for analyzing, developing, and enhancing enterprise software systems serving more than 60,000 employees across the group. I am involved throughout the development lifecycle, from business requirements analysis and solution design to system development, optimization, and enhancement. My work focuses on delivering stable, scalable, and practical technology solutions that effectively address the operational needs of the organization.",
-    // Founder version — temporarily disabled.
-    // "In addition to my professional and research activities, I am the Founder of Phuc Nguyen Trading & Import-Export Co., Ltd., a startup operating in the logistics and consumer electronics sectors. I oversee the company’s digital transformation, e-commerce development, marketing, and business strategy, with a focus on leveraging technology to optimize operations, improve customer experience, and drive business growth.",
-    "Alongside my professional and research activities, I am responsible for digital transformation at Phuc Nguyen Trading & Import-Export Co., Ltd., a company operating in the logistics and consumer electronics sectors. My work there covers e-commerce development, marketing, and business strategy, with a focus on leveraging technology to optimize operations, improve customer experience, and drive business growth.",
-  ],
-  focusAreas: [
-    {
-      label: "Engineering",
-      title: "Software Engineer",
-      detail: "THACO Group · Enterprise software systems",
-    },
-    {
-      label: "Research",
-      title: "MSE in AI Applications",
-      detail: "FSB, FPT University · Computer Vision & NLP",
-    },
-    // Founder version — temporarily disabled.
-    // {
-    //   label: "Entrepreneurship",
-    //   title: "Founder",
-    //   detail: "Phuc Nguyen Trading & Import-Export Co., Ltd.",
-    // },
-    {
-      label: "Business",
-      title: "Digital Transformation",
-      detail: "Phuc Nguyen Trading & Import-Export · E-commerce & operations",
-    },
-  ],
-  location: "Ho Chi Minh City, Viet Nam",
-  // Founder version — temporarily disabled.
-  // metaDescription:
-  //   "Software Engineer at THACO Group building enterprise systems, Master’s student in AI Applications researching Computer Vision and NLP, and Founder of Phuc Nguyen Trading & Import-Export.",
+  headline: "Software Engineer | AI | Digital transformation solutions",
   // Keep under ~160 characters: Google truncates longer snippets.
   metaDescription:
-    "Software Engineer at THACO Group, Master’s student in AI Applications (Computer Vision & NLP), driving digital transformation in logistics & e-commerce.",
-  navLinks: [
-    { href: "#about", label: "About" },
-    { href: "#education", label: "Education" },
-    { href: "#skills", label: "Skills" },
-    { href: "#experience", label: "Experience" },
-    { href: "#projects", label: "Projects" },
-    { href: "#contact", label: "Contact" },
-  ],
-  ui: {
-    badge: "Open to opportunities",
-    greeting: "Hi, welcome to my portfolio!",
-    intro: "I'm",
-    getInTouch: "Get in touch",
-    downloadCv: "Download CV",
-    backToTop: "back to top",
-    awardsTitle: "Awards & Achievements",
-    projectsInRole: "Projects",
-    venturesTitle: "Digital transformation projects",
-    stats: [
-      { value: "5+", label: "Years experience" },
-      { value: "60K+", label: "Employees served" },
-      { value: "5K+", label: "Daily active users" },
-      { value: "10+", label: "Production projects" },
-    ],
-    switchLanguage: "Xem bản tiếng Việt",
+    "Nguyễn Nhựt Minh, software engineer at THACO Group: internal systems for 60,000+ employees, a master's in AI at FSB and a paper at FISAT 2026.",
+  nav: {
+    about: "About",
+    experience: "Experience",
+    research: "Research",
+    moments: "Moments",
+    education: "Education",
+    menu: "Menu",
+    close: "Close menu",
+    switchLanguage: "Tiếng Việt",
     switchLanguageShort: "VI",
-    githubLabel: "GitHub profile",
-    linkedinLabel: "LinkedIn profile",
-    emailLabel: "Send email",
-    menuLabel: "Toggle navigation menu",
-    lightMode: "Light mode",
-    darkMode: "Dark mode",
-    switchToLight: "Switch to light mode",
-    switchToDark: "Switch to dark mode",
-    channels: {
+    backToTop: "Back to top",
+  },
+  primaryAction: "Email me",
+  downloadCv: "Download CV",
+  hero: {
+    greeting: "Hello,",
+    lines: ["I'm Nguyễn", "Nhựt Minh"],
+    lead: "I build internal software for THACO Group, from requirements and system design to release. The systems I work on serve more than 60,000 employees.",
+    findMe: "Find me on",
+    scroll: "Scroll down",
+    orgsLabel: "Worked and studied at",
+    orgs: [
+      { logo: "thaco", name: "THACO Group" },
+      { logo: "dienMayPhucNguyen", name: "Điện Máy Phúc Nguyên" },
+      { logo: "phucNguyenLogistics", name: "Phúc Nguyên Logistic (PNL)" },
+      { logo: "daoukiwoom", name: "Daoukiwoom Innovation" },
+      { logo: "fptSoftware", name: "FPT Software" },
+      { logo: "fsb", name: "FPT School of Business & Technology (FSB)" },
+      { logo: "fptUniversity", name: "FPT University" },
+    ],
+    portraitAlt: "Nguyễn Nhựt Minh, arms crossed, in a pale yellow shirt",
+    statusDetail: "Software engineer at THACO Group",
+    badges: [
+      { value: "60,000+", label: "employees on the systems I develop", icon: "users" },
+      { value: "FISAT 2026", label: "first paper, presented", icon: "paper" },
+      { value: "Master's in Applied AI", label: "FPT School of Business & Technology", icon: "cap" },
+    ],
+  },
+  about: {
+    eyebrow: "Who I am",
+    title: "About me",
+    paragraphs: [
+      "I'm a software engineer at THACO Group in Ho Chi Minh City. I work on the internal systems the group's employees use, and I follow a feature from the business requirement through design and build to release.",
+      "I'm also studying for a master's in software engineering with a focus on AI at FSB, FPT University, on the school's highest master's scholarship. My research is in computer vision and NLP. In November 2026 I presented my first paper at FISAT 2026.",
+      "Outside THACO I handle digital transformation solutions at Phuc Nguyen Trading & Import-Export, a logistics and consumer electronics company: its online sales, marketing and business strategy.",
+    ],
+    stats: [
+      { value: 60000, suffix: "+", label: "employees use the group's internal systems" },
+      { value: 20000, suffix: "+", label: "users on THACO E-Sign" },
+      { value: 70000, suffix: "+", label: "documents signed and approved a month" },
+      { value: 5000, suffix: "+", label: "daily active users" },
+    ],
+    facts: [
+      { name: "Software engineer", detail: "THACO Group", value: "Since 2025" },
+      { name: "Master's student, AI", detail: "FSB, FPT University", value: "2025–2027" },
+      { name: "Research", detail: "Computer vision and NLP", value: fisat },
+      { name: "Digital transformation solutions", detail: "Phuc Nguyen Trading & Import-Export" },
+      { name: "Based in", detail: "Ho Chi Minh City, Vietnam" },
+    ],
+  },
+  experience: {
+    eyebrow: "Experience",
+    title: "Where I've worked",
+    intro: "From front-end work for a Japanese client in 2022 to the internal systems of THACO Group today.",
+    labels: {
+      built: "Built",
+      optimized: "Optimized",
+      results: "Impact",
+      stack: "Tools",
+    },
+    jobs: [
+      {
+        company: "THACO Group",
+        role: "Software Engineer",
+        period: "Feb 2025 – present",
+        context: "Internal systems for 60,000+ employees in 6+ corporations, with 5,000+ daily active users.",
+        stack: ["React.js", "Vue.js", "Nuxt.js", "Node.js", "NestJS", "FastAPI (Python)", "Docker", "RabbitMQ"],
+        built: [
+          "THACO E-Sign, a digital signing and e-approval platform for 20,000+ users in 6 member corporations, connected to Viettel MySign, the THACO internal CA and the document archive.",
+          "A workflow engine that configures signing levels, signing methods, conditions and sequential or parallel steps, with no fixed flow in code.",
+          "Access control by position, region and company for THACO AUTO MIS, plus dashboards for vehicle sales, parts and service, and manufacturing.",
+        ],
+        optimized: [
+          "Tuned the document pipeline, file streaming and database queries for about 3,000 documents a day.",
+          "Trimmed the architecture and infrastructure resources and removed duplicate data processing.",
+          "Designed the core architecture, set the team's code standards and built internal systems as microservices.",
+        ],
+        results: [
+          "Signing and approval for 70,000+ documents a month moved from paper to digital: documents clear faster and every step can be traced.",
+          "Lower running costs, and a system that scales with document volume.",
+          "One standard personnel evaluation process across 6 member corporations; managers read sales and manufacturing figures by time, region and brand.",
+        ],
+      },
+      {
+        company: "Daoukiwoom Innovation",
+        role: "Front-End Engineer",
+        period: "Feb 2024 – Feb 2025",
+        context: "TopDev, a community-based IT recruitment platform.",
+        stack: ["React.js", "Next.js", "Vue.js", "TypeScript", "Tailwind CSS", "Redux Toolkit"],
+        built: [
+          "New features for TopDev on a micro-frontend architecture: employer dashboards, CV search, job posting and gross-to-net salary tools.",
+          "Internal management tools and event websites that take high traffic.",
+        ],
+        optimized: [
+          "Lazy loading, code splitting and caching to cut load times.",
+          "Technical SEO, worked out with the product owner and the SEO specialist.",
+        ],
+        results: ["Faster pages for job seekers and employers, and a site that meets technical SEO standards."],
+      },
+      {
+        company: "FPT Software",
+        role: "Front-End Developer (intern)",
+        period: "Sep 2022 – Feb 2023",
+        context: "A room booking system for a Japanese client.",
+        stack: ["React.js", "TypeScript", "Redux Toolkit"],
+        built: ["A web room booking system with 40+ filters, designed mobile first."],
+        optimized: ["Debounce, pagination and lazy loading on API calls, so results load faster."],
+        results: [
+          "Supported the QA team through unit and integration testing.",
+          "Learned the development and deployment workflow of a client project.",
+        ],
+      },
+    ],
+  },
+  skills: {
+    eyebrow: "Skills",
+    title: "Tools I build with",
+    intro: "The tools I use in production, by layer.",
+  },
+  research: {
+    eyebrow: "Research",
+    title: "My first paper, presented at FISAT 2026",
+    kind: "Conference paper",
+    summary:
+      "The method combines several low-resolution frames of the same license plate to rebuild a sharper image and read its characters, in one end-to-end model.",
+    facts: [
+      {
+        name: "Conference",
+        detail:
+          "FISAT 2026, FPT International Conference on Intelligent Systems & Advanced Technologies, Ho Chi Minh City",
+      },
+      {
+        name: "Session",
+        detail: "SS05, Autonomous Driving Perception & Intelligent Vehicles. Presented on 26 November 2026.",
+      },
+      { name: "Proceedings", detail: "EAI/Springer Innovations in Communication and Computing, to appear" },
+    ],
+    citationLabel: "How to cite",
+    copy: "Copy citation",
+    copied: "Copied",
+    readPaper: "Read the paper",
+    photoAlt: "Certificate of presentation and presenter badge from FISAT 2026",
+  },
+  moments: {
+    eyebrow: "Moments",
+    title: "Days worth keeping",
+    intro: "Presenting at FISAT 2026, award days at FSB and FPT University, and a day at work.",
+    photosLabel: "photos",
+    items: [
+      { photo: photos.fisatTitle, alt: "Presenting the MF-SR-OCR title slide at FISAT 2026", title: fisat },
+      {
+        photo: photos.goldenKey,
+        alt: "Receiving the Golden Key Student pennant at FSB, Summer 2026",
+        title: "Golden Key Student, FSB Summer 2026",
+        link: { href: goldenKeyArticle, label: "Read the FSB article" },
+      },
+      { photo: photos.fisatHandover, alt: "Receiving the certificate of presentation from the session chair", title: fisat },
+      { photo: photos.thaco, alt: "At THACO Group, with the Ho Chi Minh City skyline behind, March 2025", title: "At THACO Group, March 2025" },
+      { photo: photos.fisatRoom, alt: "Presenting to the session room at FISAT 2026", title: fisat },
+      { photo: photos.honor, alt: "Honorable Student of the Semester certificate and medal, Fall 2021", title: "Honor Student of the Semester, Fall 2021" },
+      { photo: photos.graduation, alt: "Bachelor's graduation day at FPT University, Ho Chi Minh City", title: "Bachelor's graduation, FPT University HCMC" },
+      { photo: photos.fisatBackdrop, alt: "In front of the FISAT 2026 backdrop", title: fisat },
+      { photo: photos.fvoice, alt: "Second prize trophy from the F-Voice contest at FPT University", title: "Second prize, F-Voice 2020" },
+      { photo: photos.fisatAudience, alt: "In the FISAT 2026 audience, at a laptop", title: fisat },
+    ],
+    open: "Open photo",
+    close: "Close",
+    previous: "Previous photo",
+    next: "Next photo",
+  },
+  education: {
+    eyebrow: "Education",
+    title: "Education and awards",
+    degreesLabel: "Degrees",
+    awardsLabel: "Awards",
+    degrees: [
+      {
+        name: "Master of Software Engineering (AI)",
+        detail: "FPT School of Business & Technology (FSB). Highest master's scholarship.",
+        value: "2025–2027",
+      },
+      {
+        name: "B.Sc. in Software Engineering",
+        detail: "FPT University, Ho Chi Minh City. Honors degree.",
+        value: "2019–2023",
+      },
+    ],
+    awards: [
+      { name: "Golden Key Student", detail: "FSB master's program, Summer 2026", value: "2026", href: goldenKeyArticle },
+      { name: "Highest master's scholarship", detail: "FPT University", value: "2025" },
+      { name: "Employee performance rating: Good", detail: "THACO Group", value: "2025" },
+      { name: "Honor Student of the Semester", detail: "FPT University, Fall 2021", value: "2021" },
+      { name: "Second prize, F-Voice contest", detail: "FPT University", value: "2020" },
+    ],
+  },
+  contact: {
+    eyebrow: "Contact",
+    title: "Let's talk about a role or a project",
+    line: "Email is the quickest way to reach me. You can also call",
+    footerLede: "Software engineer in Ho Chi Minh City.",
+    columns: { profile: "Profile", work: "Work", contact: "Contact", online: "Online" },
+    links: {
+      about: "About me",
+      skills: "Skills",
+      education: "Education and awards",
+      experience: "Experience",
+      research: "Research",
+      moments: "Moments",
       email: "Email",
       phone: "Phone",
-      linkedin: "LinkedIn",
-      website: "Website",
+      cv: "CV (PDF)",
     },
+    trademarks: "Product names and logos are trademarks of their owners.",
   },
-  sections: {
-    about: {
-      label: "about",
-      title: "Who I am",
-      // Founder version — temporarily disabled.
-      // description: "Engineering, research, and entrepreneurship — three threads of the same interest in turning technology into something people actually use.",
-      description:
-        "Engineering, research, and digital transformation — three threads of the same interest in turning technology into something people actually use.",
-    },
-    education: {
-      label: "education-awards",
-      title: "Education & Awards",
-      description: "Highlighted education history and major recognitions.",
-    },
-    skills: {
-      label: "skills",
-      title: "Tech Stack & Skills",
-      description:
-        "Tools and technologies I use to build scalable, high-performance products.",
-    },
-    experience: {
-      label: "experience",
-      title: "Experience & Projects",
-      description:
-        "Roles where I've delivered production software for real businesses, and the projects I built in them.",
-    },
-    contact: {
-      label: "contact",
-      title: "Let's work together",
-      description:
-        "Have a project, role, or idea in mind? I'm always open to a conversation.",
-    },
-  },
-  educations: [
-    {
-      school: "FPT School of Business & Technology",
-      degree: "Master of Software Engineering (AI)",
-      period: "2025 - 2027",
-      highlight: "Highest Master's Scholarship",
-      description:
-        "Pursuing advanced studies focused on software engineering practices, intelligent systems, and large-scale architecture.",
-    },
-    {
-      school: "FPT University, Ho Chi Minh City",
-      degree: "B.Sc., Software Engineering",
-      period: "Nov 2019 - Dec 2023",
-      highlight: "Honors Degree · 2nd Prize — F-Voice Competition",
-      description:
-        "Completed the program with excellent academic results and actively joined competitions and extracurricular activities to sharpen engineering skills.",
-    },
-  ],
-  awards: [
-    { title: "Employee Performance Rating: Good", org: "THACO Group", year: "2025" },
-    { title: "Highest Master's Scholarship", org: "FPT University", year: "2025" },
-    { title: "Honor Student of the Semester", org: "FPT University", year: "2021" },
-    { title: "Second Prize – F-Voice Contest", org: "FPT University", year: "2020" },
-  ],
-  experiences: [
-    {
-      role: "Software Engineer",
-      company: "THACO Group",
-      period: "Feb 2025 - Present",
-      points: [
-        "Develop and implement new features for large-scale internal management software serving 60,000+ employees across 6+ corporations in the group, with 5,000+ daily active users.",
-        "Design core system architecture and standardize source code to ensure consistency across the team.",
-        "Apply microservices architecture to build internal systems and proposed strategic PoC projects (n8n & AI automation, Dify.ai virtual assistant, Seafile + OnlyOffice).",
-        "Support leadership in adopting new technologies, contribute development ideas, and actively share knowledge within the team.",
-      ],
-      tags: ["Microservices", "System Architecture", "React", "AI Automation"],
-    },
-    {
-      role: "Front-End Engineer",
-      company: "Daoukiwoom Innovation",
-      period: "Feb 2024 - Feb 2025",
-      points: [
-        "Developed and deployed new features for the recruitment platform using micro-frontend architecture.",
-        "Built and maintained internal management and event systems.",
-        "Contributed product development ideas and actively shared knowledge across the team.",
-      ],
-      tags: ["Micro-frontend", "Next.js", "Performance"],
-    },
-    {
-      role: "Front-End Developer (Intern)",
-      company: "FPT Software",
-      period: "Sep 2022 - Feb 2023",
-      points: [
-        "Participated directly in a company project with a Japanese client.",
-        "Learned deployment and software development workflows.",
-        "Supported the Tester/QC team through Unit and Integration testing phases.",
-      ],
-      tags: ["React", "Testing", "Booking System"],
-    },
-  ],
-  projects: [
-    {
-      name: "THACO E-Sign – Digital Signature & E-Approval Platform",
-      org: "THACO Group",
-      role: "Software Engineer",
-      period: "Feb 2026 - Present",
-      teamSize: "4 members · 20,000+ users · 70,000+ documents/month · ~3,000 documents/day · 6 member corporations",
-      points: [
-        "Analyzed and developed a Digital Signature & E-Approval platform serving 20,000+ users across 6 member corporations, processing 70,000+ documents per month.",
-        "Integrated Viettel MySign, THACO Internal CA, and the THACO Document Archive Management system, forming an end-to-end electronic document flow from submission and approval to digital signing and archiving.",
-        "Built a Dynamic Workflow Engine supporting flexible configuration of signing levels, signing methods, processing conditions, and sequential/parallel flows without depending on a fixed workflow.",
-        "Developed full document lifecycle management: submit, approve, request changes, return, reject, recall, edit, and re-submit.",
-        "Optimized the document processing pipeline, file streaming/upload/download, and database queries, improving responsiveness for a system with high document throughput.",
-        "Optimized architecture and infrastructure resources, contributing to lower operating costs, less redundant data processing, and better system scalability.",
-        "Contributed to digitizing the signing/approval process: fewer paper documents, shorter turnaround time, better traceability, and standardized business processes across the organization.",
-      ],
-      stack: ["Node.js (Express)", "TypeScript", "React.js", "Vite", "Tailwind CSS", "Ant Design", "Redux Toolkit"],
-    },
-    {
-      name: "THACO AUTO MIS",
-      org: "THACO Group",
-      role: "Software Engineer",
-      period: "May 2025 - Present",
-      teamSize: "~15 members",
-      points: [
-        "Developed role-based access control for business platforms (Manufacturing, Business Operations, Market Reports, Business Analysis).",
-        "Implemented authorization by position, geographic region, and company scope for multi-entity, multi-region operations.",
-        "Built statistical dashboards for Vehicle Business, Parts & Service, and Manufacturing aggregated by time, region, and brand.",
-        "Implemented market & VAMA reporting features and KPI/target import workflows; managed Frontend Portal and CMS source code and production deployments.",
-      ],
-      stack: ["TypeScript", "Vue.js", "Nuxt.js", "React.js", "TanStack Query", "Pinia", "Tailwind CSS"],
-    },
-    {
-      name: "Personnel Evaluation System",
-      org: "THACO Group",
-      role: "Software Engineer",
-      period: "Jun 2025 - Dec 2025",
-      teamSize: "6 members",
-      points: [
-        "Established the frontend architecture, managed source code, conducted code reviews, and maintained development standards.",
-        "Developed user management and organizational permission modules for THACO Group and its 6 member corporations.",
-        "Built evaluation cycle management: periods, criteria groups, and employee assignment within assessment cycles.",
-        "Implemented corporation-level evaluation aggregation and reporting, digitizing and standardizing the personnel evaluation process.",
-      ],
-      stack: ["TypeScript", "React.js", "Vite", "Tailwind CSS", "Ant Design", "Redux Toolkit"],
-    },
-    {
-      name: "THACO Document Management",
-      org: "THACO Group",
-      role: "Software Engineer",
-      period: "Mar 2025 - May 2025",
-      teamSize: "~4 members",
-      points: [
-        "Designed role-based access control for secure, fine-grained document access by roles and departments.",
-        "Developed a centralized document management system with creation, editing, version control, and classification.",
-        "Built approval workflows and access policies (public, restricted, private) to standardize document governance.",
-        "Integrated dynamic watermarking and offboarding data synchronization; deployed the full stack with Docker on internal infrastructure.",
-      ],
-      stack: ["TypeScript", "Python", "Next.js", "NestJS", "FastAPI", "Material UI", "Prisma", "MS SQL", "RabbitMQ", "Docker"],
-    },
-    {
-      name: "Topdev.vn",
-      org: "Daoukiwoom Innovation",
-      role: "Front-End Engineer",
-      period: "Feb 2024 - Feb 2025",
-      teamSize: "~10 members",
-      points: [
-        "Developed a community-based IT recruitment platform with strong focus on UX and performance.",
-        "Optimized performance using lazy loading, code-splitting, and caching to reduce load time.",
-        "Collaborated with Product Owner and SEO Specialist to apply SEO best practices and technical SEO compliance.",
-        "Built employer dashboards, CV search, job posting workflows, salary tools (gross/net), and high-traffic event websites.",
-      ],
-      stack: ["TypeScript", "React.js", "Next.js", "Vue.js", "Tailwind CSS", "Shadcn UI", "Material UI", "Redux Toolkit", "Storybook"],
-    },
-    {
-      name: "Online Booking System",
-      org: "FPT Software",
-      role: "Front-End Engineer",
-      period: "Sep 2022 - Feb 2023",
-      teamSize: "~200 members",
-      points: [
-        "Developed a web-based room booking system with over 40 advanced filters.",
-        "Optimized API data loading performance using debounce, pagination, and lazy loading.",
-        "Applied mobile-first design principles.",
-        "Supported QA and Tester teams to ensure product quality.",
-      ],
-      stack: ["TypeScript", "React.js", "Redux Toolkit", "single-spa", "MS SQL"],
-    },
-  ],
-  skills,
 };

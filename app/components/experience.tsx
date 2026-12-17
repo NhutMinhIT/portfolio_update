@@ -1,78 +1,68 @@
-import type { Content } from "../data/content";
-import { projectsByCompany, RoleProjects } from "./projects";
-import { SectionHeading } from "./section-heading";
+import type { Content, Job } from "../data/content";
+import { Gauge, Layers, Sparkle } from "./icons";
+import { ToolChips } from "./tool-chips";
+
+function JobCard({ job, labels }: { job: Job; labels: Content["experience"]["labels"] }) {
+  const groups = [
+    { key: "built", label: labels.built, points: job.built, icon: <Layers size={18} /> },
+    { key: "optimized", label: labels.optimized, points: job.optimized, icon: <Gauge size={18} /> },
+    { key: "results", label: labels.results, points: job.results, icon: <Sparkle size={18} /> },
+  ];
+  return (
+    <li className="job" data-job>
+      <span className="job__marker" aria-hidden="true" />
+      <article className="job__card" data-reveal="card">
+        <header className="job__head">
+          <div>
+            <h3 className="job__company">{job.company}</h3>
+            <p className="job__role">{job.role}</p>
+          </div>
+          <span className="pill">{job.period}</span>
+        </header>
+        <p className="job__context">{job.context}</p>
+        <ToolChips tools={job.stack} label={labels.stack} className="job__chips" />
+        <div className="job__cols">
+          {groups.map((group) => (
+            <div key={group.key}>
+              <h4 className="job__label">
+                <span className={`job__label-icon job__label-icon--${group.key}`}>{group.icon}</span>
+                {group.label}
+              </h4>
+              <ul className="points">
+                {group.points.map((point) => (
+                  <li key={point}>{point}</li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </article>
+    </li>
+  );
+}
 
 export function Experience({ content }: { content: Content }) {
-  const copy = content.sections.experience;
-  const { experiences } = content;
-  // The first role that has projects owns the `projects` anchor.
-  const anchorCompany = experiences.find(
-    (exp) => projectsByCompany(content, exp.company).length > 0
-  )?.company;
-
+  const { experience } = content;
   return (
-    <section
-      id="experience"
-      className="border-b border-[var(--color-border)] py-20"
-    >
-      <div className="mx-auto max-w-5xl px-5">
-        <SectionHeading
-          label={copy.label}
-          title={copy.title}
-          description={copy.description}
-        />
-
-        <ol className="relative ml-3 border-l border-[var(--color-border)]">
-          {experiences.map((exp) => (
-            <li key={`${exp.company}-${exp.period}`} className="mb-10 ml-6 last:mb-0">
-              <span className="absolute -left-[7px] mt-1.5 h-3.5 w-3.5 rounded-full border-2 border-[var(--color-bg)] bg-[var(--color-accent)]" />
-              <div className="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] p-5 transition-colors hover:border-[var(--color-accent)]">
-                <div className="flex flex-wrap items-start justify-between gap-2">
-                  <div>
-                    <h3 className="text-lg font-semibold text-[var(--color-fg)]">
-                      {exp.role}
-                    </h3>
-                    <p className="text-sm text-[var(--color-accent-2)]">
-                      {exp.company}
-                    </p>
-                  </div>
-                  <span className="font-mono text-xs text-[var(--color-muted)]">
-                    {exp.period}
-                  </span>
-                </div>
-
-                <ul className="mt-4 grid gap-2">
-                  {exp.points.map((point) => (
-                    <li
-                      key={point}
-                      className="flex gap-2 text-sm leading-relaxed text-[var(--color-muted)]"
-                    >
-                      <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-[var(--color-accent)]" />
-                      {point}
-                    </li>
-                  ))}
-                </ul>
-
-                <ul className="mt-4 flex flex-wrap gap-2">
-                  {exp.tags.map((tag) => (
-                    <li
-                      key={tag}
-                      className="font-mono text-xs text-[var(--color-muted)]"
-                    >
-                      #{tag}
-                    </li>
-                  ))}
-                </ul>
-
-                <RoleProjects
-                  projects={projectsByCompany(content, exp.company)}
-                  label={content.ui.projectsInRole}
-                  anchor={exp.company === anchorCompany}
-                />
-              </div>
-            </li>
-          ))}
-        </ol>
+    <section className="section" id="experience" aria-labelledby="experience-h">
+      <div className="container">
+        <header className="section-head">
+          <p className="eyebrow">{experience.eyebrow}</p>
+          <h2 id="experience-h" data-split>
+            {experience.title}
+          </h2>
+          <p className="lead" data-reveal>
+            {experience.intro}
+          </p>
+        </header>
+        <div className="timeline" data-timeline>
+          <span className="timeline__progress" aria-hidden="true" data-timeline-progress />
+          <ol className="timeline__list">
+            {experience.jobs.map((job) => (
+              <JobCard key={job.company} job={job} labels={experience.labels} />
+            ))}
+          </ol>
+        </div>
       </div>
     </section>
   );
