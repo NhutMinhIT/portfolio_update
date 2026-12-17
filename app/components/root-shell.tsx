@@ -91,16 +91,21 @@ export function RootShell({
       className={fontClassName}
       suppressHydrationWarning
     >
-      <head>
+      {/*
+        Browser extensions write into <head> and <body> before React hydrates (ColorZilla adds
+        cz-shortcut-listen to <body>, others inject their own <script> into <head>), so <body>
+        ignores attribute differences and the page's own script sits in <body>, where an
+        injected <head> script cannot be mistaken for it.
+      */}
+      <body suppressHydrationWarning>
         {/* Hide the hero's parts until motion.tsx starts their intro (never longer than 2.5 s). */}
         <script
+          suppressHydrationWarning
           dangerouslySetInnerHTML={{
             __html:
               "if(!matchMedia('(prefers-reduced-motion: reduce)').matches){var d=document.documentElement;d.classList.add('motion-pending');setTimeout(function(){d.classList.remove('motion-pending')},2500)}",
           }}
         />
-      </head>
-      <body>
         {children}
         <JsonLd content={content} />
       </body>
