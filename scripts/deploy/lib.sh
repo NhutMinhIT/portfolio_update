@@ -39,7 +39,11 @@ require_vars() {
   for name in "$@"; do
     [ -n "${!name:-}" ] || missing+=("$name")
   done
-  [ ${#missing[@]} -eq 0 ] || die "not set: ${missing[*]} (fill them in .env)"
+  [ ${#missing[@]} -eq 0 ] && return 0
+  if [ -n "${GITHUB_ACTIONS:-}" ]; then
+    die "not set: ${missing[*]}. Fill them in .env, then run npm run deploy:secrets (they go to Settings > Secrets and variables > Actions)"
+  fi
+  die "not set: ${missing[*]} (fill them in .env)"
 }
 
 # ~/path -> $HOME/path
