@@ -4,7 +4,12 @@ out
 .git
 .gitignore
 npm-debug.log*
-.env*.local
+# no env file goes into the image: .env holds the SSH key path and the GitHub token
+.env*
+.github
+scripts
+tests
+vitest.config.mts
 .DS_Store
 coverage
 *.tsbuildinfo

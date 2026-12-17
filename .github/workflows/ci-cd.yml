@@ -1,0 +1,77 @@
+name: CI/CD
+
+# Every push to main runs lint, tests and a production build. When all three pass, the deploy
+# job connects to the server over SSH, runs git pull in the project folder and then
+# docker compose up -d --build. Pull requests to main run the checks only.
+#
+# Settings come from .env: `npm run deploy:secrets` copies them into this repository's
+# Actions secrets (credentials) and variables (everything else). See README, "Deploy".
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-cd-${{ github.ref }}
+  # On a pull request a newer push cancels the older checks. On main, runs queue up, so a
+  # deploy that has started is never cut off halfway.
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  check:
+    name: Lint, test, build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          # The Dockerfile builds on node:24 as well.
+          node-version: 24
+          cache: npm
+
+      - name: Install
+        run: npm ci
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Test
+        run: npm test
+
+      - name: Build
+        run: npm run build
+        env:
+          NEXT_TELEMETRY_DISABLED: 1
+
+  deploy:
+    name: Deploy to server
+    needs: check
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment: production
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: git pull and docker compose up -d --build on the server
+        env:
+          SSH_HOST: ${{ secrets.SSH_HOST }}
+          SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+          SSH_KNOWN_HOSTS: ${{ secrets.SSH_KNOWN_HOSTS }}
+          GIT_PULL_TOKEN: ${{ secrets.GIT_PULL_TOKEN }}
+          SSH_PORT: ${{ vars.SSH_PORT }}
+          SSH_USER: ${{ vars.SSH_USER }}
+          APP_DIR: ${{ vars.APP_DIR }}
+          DEPLOY_BRANCH: ${{ vars.DEPLOY_BRANCH }}
+          GIT_PULL_USERNAME: ${{ vars.GIT_PULL_USERNAME }}
+          HEALTHCHECK_URL: ${{ vars.HEALTHCHECK_URL }}
+          DOCKER_PRUNE: ${{ vars.DOCKER_PRUNE }}
+        run: bash scripts/deploy/ssh-deploy.sh
